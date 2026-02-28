@@ -1,27 +1,82 @@
-# Diplom Project
+# Дипломный проект: Автоматизация торговли на бирже
 
-## Setup
+Этот проект представляет собой веб-приложение на Django для автоматизации торговли на бирже и анализа финансового портфеля.
 
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Подробная инструкция по запуску проекта
 
-2. Setup PostgreSQL database:
-   This project uses PostgreSQL as the database backend. You need to create a database named `diplom_db` and ensure the `postgres` user is accessible.
-   Alternatively, you can provide the password via a `.env` file or environment variable `DB_PASSWORD`.
+Для запуска проекта на вашем локальном компьютере выполните следующие шаги:
 
-   ```bash
-   sudo -u postgres psql -c "CREATE DATABASE diplom_db;"
-   sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres';"
-   ```
+### 1. Подготовка окружения и установка зависимостей
 
-3. Run migrations:
-   ```bash
-   python manage.py migrate
-   ```
+Убедитесь, что у вас установлен Python (рекомендуется версия 3.10 или выше).
 
-4. Start the development server:
-   ```bash
-   python manage.py runserver
-   ```
+Откройте терминал (командную строку) и перейдите в папку с проектом.
+
+Рекомендуется создать виртуальное окружение, чтобы зависимости проекта не конфликтовали с другими программами на вашем компьютере:
+```bash
+python -m venv venv
+```
+
+Активируйте виртуальное окружение:
+*   **Для Windows:**
+    ```bash
+    venv\Scripts\activate
+    ```
+*   **Для macOS / Linux:**
+    ```bash
+    source venv/bin/activate
+    ```
+
+После активации установите все необходимые библиотеки, перечисленные в файле `requirements.txt`:
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Установка и настройка базы данных PostgreSQL
+
+Проект настроен на работу с базой данных PostgreSQL. Вам необходимо установить PostgreSQL на свой компьютер, если он еще не установлен.
+
+*   **Для Windows:** Скачайте установщик с официального сайта PostgreSQL и следуйте инструкциям. Запомните пароль для пользователя `postgres`.
+*   **Для macOS:** Используйте Homebrew: `brew install postgresql`
+*   **Для Linux (Ubuntu/Debian):**
+    ```bash
+    sudo apt update
+    sudo apt install postgresql postgresql-contrib
+    ```
+
+После установки откройте консоль PostgreSQL (`psql`) или используйте программу вроде pgAdmin. Создайте базу данных для проекта:
+
+```sql
+CREATE DATABASE diplom_db;
+```
+
+В настройках проекта (`diplom/settings.py`) по умолчанию указано, что база данных называется `diplom_db`, пользователь `postgres`, а пароль `postgres`.
+Если ваш пароль отличается, вы можете создать в корне проекта файл `.env` и добавить в него строку:
+```
+DB_PASSWORD=ваш_пароль_от_postgres
+```
+
+### 3. Подготовка базы данных (Миграции)
+
+Теперь нужно создать таблицы в базе данных, которые описаны в коде проекта. Выполните команду:
+```bash
+python manage.py migrate
+```
+
+*(Дополнительно)* Вы можете создать суперпользователя (администратора), чтобы зайти в панель управления:
+```bash
+python manage.py createsuperuser
+```
+Следуйте подсказкам на экране (введите логин, email и пароль).
+
+### 4. Запуск сервера разработки
+
+Всё готово! Запустите локальный сервер командой:
+```bash
+python manage.py runserver
+```
+
+После успешного запуска в терминале появится сообщение, что сервер работает (обычно по адресу `http://127.0.0.1:8000/`).
+Откройте браузер и перейдите по этой ссылке, чтобы увидеть ваше приложение.
+
+Чтобы остановить сервер, нажмите `Ctrl + C` в терминале.
