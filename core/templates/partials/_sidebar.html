@@ -1,40 +1,50 @@
 {% load static %}
-<nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-body-tertiary sidebar collapse">
+<nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block sidebar collapse bg-dark">
 <div class="position-sticky pt-3 sidebar-sticky">
-<ul class="nav flex-column">
+<ul class="nav flex-column mb-auto">
 <li class="nav-item">
-<a class="nav-link active" aria-current="page" href="#">
-<span data-feather="home" class="align-text-bottom"></span>
+<a class="nav-link {% if request.path == '/' %}active{% endif %}" aria-current="page" href="{% url 'my_account' %}">
+<i class="bi bi-wallet2 feather"></i>
 Мой счёт
 </a>
 </li>
 <li class="nav-item">
-<a class="nav-link" href="#">
-<span data-feather="file" class="align-text-bottom"></span>
+<a class="nav-link {% if 'analytics' in request.path %}active{% endif %}" href="{% url 'analytics' %}">
+<i class="bi bi-graph-up-arrow feather"></i>
 Аналитика
 </a>
 </li>
 <li class="nav-item">
-<a class="nav-link" href="#">
-<span data-feather="shopping-cart" class="align-text-bottom"></span>
+<a class="nav-link {% if 'tools' in request.path %}active{% endif %}" href="{% url 'tools' %}">
+<i class="bi bi-tools feather"></i>
 Инструменты
 </a>
 </li>
+<li class="nav-item mt-3 mb-1">
+<h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted text-uppercase">
+<span>Финансы</span>
+</h6>
+</li>
 <li class="nav-item">
-<a class="nav-link" href="#">
-<span data-feather="users" class="align-text-bottom"></span>
+<a class="nav-link {% if 'top-up' in request.path %}active{% endif %}" href="{% url 'top_up' %}">
+<i class="bi bi-cash-stack feather"></i>
 Пополнить
 </a>
 </li>
+<li class="nav-item mt-3 mb-1">
+<h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted text-uppercase">
+<span>Обучение & Инфо</span>
+</h6>
+</li>
 <li class="nav-item">
-<a class="nav-link" href="#">
-<span data-feather="bar-chart-2" class="align-text-bottom"></span>
+<a class="nav-link {% if 'about-investments' in request.path %}active{% endif %}" href="{% url 'about_investments' %}">
+<i class="bi bi-book feather"></i>
 Про инвестиции
 </a>
 </li>
 <li class="nav-item">
-<a class="nav-link" href="#">
-<span data-feather="layers" class="align-text-bottom"></span>
+<a class="nav-link {% if 'news' in request.path %}active{% endif %}" href="{% url 'news' %}">
+<i class="bi bi-newspaper feather"></i>
 Новости
 </a>
 </li>

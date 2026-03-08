@@ -1,29 +1,57 @@
 {% extends 'core/base.html' %}
 {% block content %}
-<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-    <h1 class="h2">Мои доходы</h1>
+<div class="header-container">
+    <h1 class="h2"><i class="bi bi-wallet2 me-2"></i>Мои доходы</h1>
+    <button class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i> Добавить актив</button>
 </div>
 
-<h2>Ваши Акции</h2>
-<div class="table-responsive">
-    <table class="table table-striped table-sm">
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card p-3 mb-3">
+            <h5 class="text-muted">Общий баланс</h5>
+            <h3 class="profit-positive">$12,450.00 <i class="bi bi-arrow-up-right"></i></h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 mb-3">
+            <h5 class="text-muted">Прибыль за сегодня</h5>
+            <h3 class="profit-positive">+$340.50 (2.8%)</h3>
+        </div>
+    </div>
+</div>
+
+<h2 class="h4 mb-3">Ваши Акции</h2>
+<div class="table-responsive card p-0">
+    <table class="table table-striped table-hover table-sm mb-0">
         <thead>
             <tr>
                 <th scope="col">Символ</th>
                 <th scope="col">Цена Открытия</th>
                 <th scope="col">Цена Закрытия</th>
+                <th scope="col">Изменение</th>
+                <th scope="col">Действия</th>
             </tr>
         </thead>
         <tbody>
             {% for stock in stocks %}
             <tr>
-                <td>{{ stock.title }}</td>
-                <td>{{ stock.open_price }}</td>
-                <td>{{ stock.close_price }}</td>
+                <td class="fw-bold">{{ stock.title }}</td>
+                <td>${{ stock.open_price }}</td>
+                <td>${{ stock.close_price }}</td>
+                <td>
+                    {% if stock.close_price > stock.open_price %}
+                        <span class="profit-positive"><i class="bi bi-arrow-up-short"></i></span>
+                    {% else %}
+                        <span class="profit-negative"><i class="bi bi-arrow-down-short"></i></span>
+                    {% endif %}
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary"><i class="bi bi-graph-up"></i></button>
+                </td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="3">Нет акций в портфеле</td>
+                <td colspan="5" class="text-center py-4">Нет акций в портфеле</td>
             </tr>
             {% endfor %}
         </tbody>
