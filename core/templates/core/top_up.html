@@ -1,4 +1,56 @@
 {% extends 'core/base.html' %}
 {% block content %}
-<h1>top_up</h1>
+<div class="header-container">
+    <h1 class="h2"><i class="bi bi-cash-stack me-2"></i>Пополнить счёт</h1>
+</div>
+
+{% if success_message %}
+<div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+    <i class="bi bi-check-circle-fill me-2 fs-4"></i>
+    <div>{{ success_message }}</div>
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-6 col-lg-5">
+        <div class="card p-4">
+            <h5 class="mb-4">Детали перевода</h5>
+            <form method="post" action="{% url 'top_up' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="amount" class="form-label text-muted">Сумма пополнения (USD)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark text-light border-secondary">$</span>
+                        <input type="number" class="form-control" id="amount" name="amount" placeholder="Например: 1000" min="10" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-muted">Способ оплаты</label>
+                    <select class="form-select" name="payment_type">
+                        <option value="card" selected>Банковская карта (Visa/Mastercard)</option>
+                        <option value="crypto">Криптовалюта (USDT, BTC)</option>
+                        <option value="bank">Банковский перевод (SWIFT)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2">Подтвердить перевод</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-7 mt-4 mt-md-0">
+        <div class="card p-4 bg-dark border-secondary">
+            <h5><i class="bi bi-shield-check me-2 text-success"></i>Безопасность платежей</h5>
+            <p class="text-muted mt-3">
+                Все ваши транзакции защищены сквозным шифрованием. Средства зачисляются на ваш брокерский счет мгновенно после подтверждения операции со стороны платежной системы.
+            </p>
+            <hr class="border-secondary">
+            <ul class="text-muted small">
+                <li>Комиссия за перевод картой: 0%</li>
+                <li>Криптовалютный депозит: от 3 до 10 минут</li>
+                <li>Минимальная сумма: $10</li>
+            </ul>
+        </div>
+    </div>
+</div>
 {% endblock %}

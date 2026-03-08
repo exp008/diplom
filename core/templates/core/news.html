@@ -1,4 +1,52 @@
 {% extends 'core/base.html' %}
 {% block content %}
-<h1>news</h1>
+<div class="header-container">
+    <h1 class="h2"><i class="bi bi-newspaper me-2"></i>Финансовые новости</h1>
+    <div class="dropdown">
+        <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Все категории
+        </button>
+        <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#">Макроэкономика</a></li>
+            <li><a class="dropdown-item" href="#">Компании</a></li>
+            <li><a class="dropdown-item" href="#">Криптовалюты</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-lg-9">
+        {% for item in news_items %}
+        <div class="card mb-4 p-4 border-secondary position-relative hover-card">
+            <span class="badge bg-primary position-absolute top-0 end-0 mt-3 me-3">{{ item.category }}</span>
+            <div class="text-muted small mb-2"><i class="bi bi-clock me-1"></i>{{ item.date }}</div>
+            <h4 class="mb-3 text-light">{{ item.title }}</h4>
+            <p class="text-muted">{{ item.summary }}</p>
+            <a href="#" class="text-decoration-none">Подробнее...</a>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="col-lg-3 d-none d-lg-block">
+        <div class="card p-4 border-secondary sticky-top" style="top: 80px;">
+            <h5 class="mb-3">Тренды рынка <i class="bi bi-fire text-danger"></i></h5>
+            <ul class="list-unstyled mb-0 text-muted small lh-lg">
+                <li>#S&P500 +1.2%</li>
+                <li>#NASDAQ +1.5%</li>
+                <li>#BTC_ETF Одобрение</li>
+                <li>#Квартальные_Отчеты</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+.hover-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.hover-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.3)!important;
+    border-color: #4a4a4a !important;
+}
+</style>
 {% endblock %}

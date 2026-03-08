@@ -1,4 +1,29 @@
 {% extends 'core/base.html' %}
 {% block content %}
-<h1>about_investments</h1>
+<div class="header-container">
+    <h1 class="h2"><i class="bi bi-book me-2"></i>Обучение инвестированию</h1>
+</div>
+
+<div class="row">
+    {% for article in articles %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 p-4 border-secondary">
+            <div class="d-flex justify-content-between mb-3 text-muted small">
+                <span>
+                    {% if article.level == 'Новичок' %}<i class="bi bi-star-fill text-warning"></i>{% endif %}
+                    {% if article.level == 'Средний' %}<i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>{% endif %}
+                    {% if article.level == 'Продвинутый' %}<i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>{% endif %}
+                    {{ article.level }}
+                </span>
+                <span><i class="bi bi-clock me-1"></i>{{ article.time }}</span>
+            </div>
+            <h5 class="card-title fw-bold text-light mb-3">{{ article.title }}</h5>
+            <p class="card-text text-muted mb-4">{{ article.summary }}</p>
+            <div class="mt-auto">
+                <a href="#" class="text-decoration-none fw-bold">Читать статью <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
 {% endblock %}

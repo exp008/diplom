@@ -1,4 +1,99 @@
 {% extends 'core/base.html' %}
 {% block content %}
-<h1>analytics</h1>
+<div class="header-container">
+    <h1 class="h2"><i class="bi bi-graph-up-arrow me-2"></i>Аналитика портфеля</h1>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-8 mb-4 mb-lg-0">
+        <div class="card p-4 h-100">
+            <h5 class="mb-3">Динамика баланса ($)</h5>
+            <canvas id="growthChart" height="120"></canvas>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card p-4 h-100">
+            <h5 class="mb-3">Распределение активов (%)</h5>
+            <div style="height: 250px; display: flex; justify-content: center;">
+                <canvas id="distributionChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Growth Chart (Line)
+    var ctxGrowth = document.getElementById('growthChart').getContext('2d');
+    var growthChart = new Chart(ctxGrowth, {
+        type: 'line',
+        data: {
+            labels: {{ chart_data.labels|safe }},
+            datasets: [{
+                label: 'Баланс портфеля',
+                data: {{ chart_data.values|safe }},
+                backgroundColor: 'rgba(13, 110, 253, 0.2)',
+                borderColor: '#0d6efd',
+                borderWidth: 2,
+                pointBackgroundColor: '#fff',
+                pointBorderColor: '#0d6efd',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: false,
+                        fontColor: '#a0a0a0'
+                    },
+                    gridLines: {
+                        color: 'rgba(255, 255, 255, 0.1)'
+                    }
+                }],
+                xAxes: [{
+                    ticks: {
+                        fontColor: '#a0a0a0'
+                    },
+                    gridLines: {
+                        display: false
+                    }
+                }]
+            },
+            legend: {
+                display: false
+            }
+        }
+    });
+
+    // Distribution Chart (Doughnut)
+    var ctxDist = document.getElementById('distributionChart').getContext('2d');
+    var distributionChart = new Chart(ctxDist, {
+        type: 'doughnut',
+        data: {
+            labels: {{ asset_distribution.labels|safe }},
+            datasets: [{
+                data: {{ asset_distribution.values|safe }},
+                backgroundColor: [
+                    '#0d6efd', '#28a745', '#ffc107', '#dc3545'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            legend: {
+                position: 'bottom',
+                labels: {
+                    fontColor: '#e0e0e0',
+                    padding: 20
+                }
+            },
+            cutoutPercentage: 70
+        }
+    });
+});
+</script>
 {% endblock %}
