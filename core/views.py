@@ -2,13 +2,41 @@ from django.shortcuts import render
 from django.utils import timezone
 from .models import StockItem
 
+from django.shortcuts import redirect
+
 def my_account(request):
-    dummy_data = [
-        {"title": "AAPL", "open_price": 150.00, "close_price": 155.00},
-        {"title": "MSFT", "open_price": 300.00, "close_price": 305.00},
-        {"title": "GOOGL", "open_price": 2800.00, "close_price": 2850.00},
-    ]
-    return render(request, 'core/my_account.html', {'stocks': dummy_data})
+    if 'stocks' not in request.session:
+        request.session['stocks'] = [
+            {"id": 1, "title": "AAPL", "open_price": 150.00, "close_price": 155.00},
+            {"id": 2, "title": "MSFT", "open_price": 300.00, "close_price": 305.00},
+            {"id": 3, "title": "GOOGL", "open_price": 2800.00, "close_price": 2850.00},
+        ]
+        request.session['next_id'] = 4
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        if action == 'add':
+            title = request.POST.get('title')
+            open_price = request.POST.get('open_price')
+            close_price = request.POST.get('close_price')
+            if title and open_price and close_price:
+                new_stock = {
+                    "id": request.session['next_id'],
+                    "title": title.upper(),
+                    "open_price": float(open_price),
+                    "close_price": float(close_price)
+                }
+                request.session['stocks'].append(new_stock)
+                request.session['next_id'] += 1
+                request.session.modified = True
+        elif action == 'delete':
+            stock_id = int(request.POST.get('stock_id'))
+            request.session['stocks'] = [s for s in request.session['stocks'] if s['id'] != stock_id]
+            request.session.modified = True
+
+        return redirect('my_account')
+
+    return render(request, 'core/my_account.html', {'stocks': request.session['stocks']})
 
 def analytics(request):
     chart_data = {

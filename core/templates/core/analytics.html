@@ -7,7 +7,15 @@
 <div class="row mb-4">
     <div class="col-lg-8 mb-4 mb-lg-0">
         <div class="card p-4 h-100">
-            <h5 class="mb-3">Динамика баланса ($)</h5>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Динамика баланса ($)</h5>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Timeframe">
+                    <button type="button" class="btn btn-outline-secondary tf-btn" data-tf="1W">1Н</button>
+                    <button type="button" class="btn btn-outline-secondary tf-btn" data-tf="1M">1М</button>
+                    <button type="button" class="btn btn-outline-secondary tf-btn active" data-tf="6M">6М</button>
+                    <button type="button" class="btn btn-outline-secondary tf-btn" data-tf="1Y">1Г</button>
+                </div>
+            </div>
             <canvas id="growthChart" height="120"></canvas>
         </div>
     </div>
@@ -23,15 +31,22 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
+    const historicalData = {
+        '1W': { labels: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], values: [12300, 12350, 12200, 12400, 12450, 12450, 12450] },
+        '1M': { labels: ['Нед 1', 'Нед 2', 'Нед 3', 'Нед 4'], values: [11800, 12100, 12050, 12450] },
+        '6M': { labels: {{ chart_data.labels|safe }}, values: {{ chart_data.values|safe }} },
+        '1Y': { labels: ['1кв', '2кв', '3кв', '4кв'], values: [9000, 10500, 11000, 12450] }
+    };
+
     // Growth Chart (Line)
     var ctxGrowth = document.getElementById('growthChart').getContext('2d');
     var growthChart = new Chart(ctxGrowth, {
         type: 'line',
         data: {
-            labels: {{ chart_data.labels|safe }},
+            labels: historicalData['6M'].labels,
             datasets: [{
                 label: 'Баланс портфеля',
-                data: {{ chart_data.values|safe }},
+                data: historicalData['6M'].values,
                 backgroundColor: 'rgba(13, 110, 253, 0.2)',
                 borderColor: '#0d6efd',
                 borderWidth: 2,
@@ -65,6 +80,23 @@ document.addEventListener("DOMContentLoaded", function() {
                 display: false
             }
         }
+    });
+
+    // Handle timeframe button clicks
+    const tfButtons = document.querySelectorAll('.tf-btn');
+    tfButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Update active state
+            tfButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            // Update chart data
+            const tf = this.getAttribute('data-tf');
+            const data = historicalData[tf];
+            growthChart.data.labels = data.labels;
+            growthChart.data.datasets[0].data = data.values;
+            growthChart.update();
+        });
     });
 
     // Distribution Chart (Doughnut)

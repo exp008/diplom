@@ -3,21 +3,22 @@
 <div class="header-container">
     <h1 class="h2"><i class="bi bi-newspaper me-2"></i>Финансовые новости</h1>
     <div class="dropdown">
-        <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <button class="btn btn-outline-light dropdown-toggle" type="button" id="categoryFilterBtn" data-bs-toggle="dropdown" aria-expanded="false">
             Все категории
         </button>
-        <ul class="dropdown-menu dropdown-menu-dark">
-            <li><a class="dropdown-item" href="#">Макроэкономика</a></li>
-            <li><a class="dropdown-item" href="#">Компании</a></li>
-            <li><a class="dropdown-item" href="#">Криптовалюты</a></li>
+        <ul class="dropdown-menu dropdown-menu-dark" id="categoryFilterMenu">
+            <li><a class="dropdown-item filter-btn active" href="#" data-filter="all">Все категории</a></li>
+            <li><a class="dropdown-item filter-btn" href="#" data-filter="Макроэкономика">Макроэкономика</a></li>
+            <li><a class="dropdown-item filter-btn" href="#" data-filter="Компании">Компании</a></li>
+            <li><a class="dropdown-item filter-btn" href="#" data-filter="Криптовалюты">Криптовалюты</a></li>
         </ul>
     </div>
 </div>
 
 <div class="row">
-    <div class="col-12 col-lg-9">
+    <div class="col-12 col-lg-9" id="newsFeed">
         {% for item in news_items %}
-        <div class="card mb-4 p-4 border-secondary position-relative hover-card">
+        <div class="card mb-4 p-4 border-secondary position-relative hover-card news-item" data-category="{{ item.category }}">
             <span class="badge bg-primary position-absolute top-0 end-0 mt-3 me-3">{{ item.category }}</span>
             <div class="text-muted small mb-2"><i class="bi bi-clock me-1"></i>{{ item.date }}</div>
             <h4 class="mb-3 text-light">{{ item.title }}</h4>
@@ -38,6 +39,36 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const newsItems = document.querySelectorAll('.news-item');
+    const filterBtnText = document.getElementById('categoryFilterBtn');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            // Update active state in dropdown
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            filterBtnText.innerText = this.innerText;
+
+            const filterValue = this.getAttribute('data-filter');
+
+            // Filter items
+            newsItems.forEach(item => {
+                if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+});
+</script>
 
 <style>
 .hover-card {
