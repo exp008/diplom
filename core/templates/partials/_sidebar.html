@@ -48,6 +48,19 @@
 Новости
 </a>
 </li>
+{% if request.user.is_superuser %}
+<li class="nav-item mt-3 mb-1">
+<h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-danger text-uppercase">
+<span>Администрирование</span>
+</h6>
+</li>
+<li class="nav-item">
+<a class="nav-link text-danger" href="/admin/">
+<i class="bi bi-shield-lock feather"></i>
+Панель Админа
+</a>
+</li>
+{% endif %}
 </ul>
 </div>
 </nav>

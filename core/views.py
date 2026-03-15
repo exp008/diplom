@@ -1,43 +1,60 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.utils import timezone
-from .models import StockItem
+from django.contrib.auth.decorators import login_required
+from .models import StockItem, StockUser
 
-from django.shortcuts import redirect
-
+@login_required
 def my_account(request):
-    if 'stocks' not in request.session:
-        request.session['stocks'] = [
-            {"id": 1, "title": "AAPL", "open_price": 150.00, "close_price": 155.00},
-            {"id": 2, "title": "MSFT", "open_price": 300.00, "close_price": 305.00},
-            {"id": 3, "title": "GOOGL", "open_price": 2800.00, "close_price": 2850.00},
-        ]
-        request.session['next_id'] = 4
-
+    error_message = None
     if request.method == 'POST':
         action = request.POST.get('action')
         if action == 'add':
             title = request.POST.get('title')
             open_price = request.POST.get('open_price')
             close_price = request.POST.get('close_price')
+
             if title and open_price and close_price:
-                new_stock = {
-                    "id": request.session['next_id'],
-                    "title": title.upper(),
-                    "open_price": float(open_price),
-                    "close_price": float(close_price)
-                }
-                request.session['stocks'].append(new_stock)
-                request.session['next_id'] += 1
-                request.session.modified = True
+                try:
+                    open_price_f = float(open_price)
+                    close_price_f = float(close_price)
+
+                    # Use get_or_create to avoid duplicate slugs crashing the app
+                    stock, created = StockItem.objects.get_or_create(
+                        slug=title.lower(),
+                        defaults={
+                            'title': title.upper(),
+                            'category': 'Акции',
+                            'open_price': open_price_f,
+                            'close_price': close_price_f,
+                        }
+                    )
+
+                    # Update prices if it already existed but user wants to "add" it with new prices
+                    if not created:
+                        stock.open_price = open_price_f
+                        stock.close_price = close_price_f
+                        stock.save()
+
+                    # Link it to the user if not already linked
+                    StockUser.objects.get_or_create(id_stock=stock, id_user=request.user)
+                except ValueError:
+                    error_message = "Пожалуйста, введите корректные числовые значения для цены."
+
         elif action == 'delete':
-            stock_id = int(request.POST.get('stock_id'))
-            request.session['stocks'] = [s for s in request.session['stocks'] if s['id'] != stock_id]
-            request.session.modified = True
+            stock_id = request.POST.get('stock_id')
+            if stock_id:
+                # Remove the link between the user and the stock
+                StockUser.objects.filter(id_stock_id=stock_id, id_user=request.user).delete()
 
-        return redirect('my_account')
+        if not error_message:
+            return redirect('my_account')
 
-    return render(request, 'core/my_account.html', {'stocks': request.session['stocks']})
+    # Get all stocks linked to the current user
+    user_stocks = StockItem.objects.filter(stockuser__id_user=request.user)
 
+    return render(request, 'core/my_account.html', {'stocks': user_stocks, 'error_message': error_message})
+
+@login_required
 def analytics(request):
     chart_data = {
         'labels': ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл'],
@@ -49,6 +66,7 @@ def analytics(request):
     }
     return render(request, 'core/analytics.html', {'chart_data': chart_data, 'asset_distribution': asset_distribution})
 
+@login_required
 def tools(request):
     trading_tools = [
         {"name": "Нейросетевой Прогноз", "icon": "bi-cpu", "description": "Предсказание трендов на основе глубокого обучения.", "status": "Активно"},
@@ -58,6 +76,7 @@ def tools(request):
     ]
     return render(request, 'core/tools.html', {'tools': trading_tools})
 
+@login_required
 def top_up(request):
     success_message = None
     if request.method == 'POST':
@@ -67,6 +86,7 @@ def top_up(request):
 
     return render(request, 'core/top_up.html', {'success_message': success_message})
 
+@login_required
 def about_investments(request):
     articles = [
         {"title": "Что такое фондовый рынок?", "summary": "Базовые концепции и принципы работы фондовой биржи для новичков. Узнайте, как формируются цены на активы.", "level": "Новичок", "time": "5 мин"},
@@ -75,6 +95,7 @@ def about_investments(request):
     ]
     return render(request, 'core/about_investments.html', {'articles': articles})
 
+@login_required
 def news(request):
     news_items = [
         {"title": "ФРС сохранила базовую ставку без изменений", "date": "Сегодня, 14:30", "category": "Макроэкономика", "summary": "Федеральная резервная система США решила оставить базовую процентную ставку на уровне 5,25-5,5% годовых."},

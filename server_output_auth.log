@@ -1,0 +1,65 @@
+Performing system checks...
+
+System check identified no issues (0 silenced).
+March 15, 2026 - 19:29:35
+Django version 5.1.4, using settings 'diplom.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+Watching for file changes with StatReloader
+[15/Mar/2026 20:01:09] "GET /login/ HTTP/1.1" 200 2323
+[15/Mar/2026 20:01:09] "GET /static/css/bootstrap.min.css HTTP/1.1" 200 232914
+[15/Mar/2026 20:01:10] "POST /login/ HTTP/1.1" 302 0
+[15/Mar/2026 20:01:10] "GET / HTTP/1.1" 200 10550
+[15/Mar/2026 20:01:10] "GET /static/css/main.css HTTP/1.1" 200 633
+[15/Mar/2026 20:01:10] "GET /static/js/chart.js HTTP/1.1" 200 0
+[15/Mar/2026 20:01:10] "GET /static/css/dashboard.css HTTP/1.1" 200 2900
+[15/Mar/2026 20:01:10] "GET /static/js/main.js HTTP/1.1" 200 0
+[15/Mar/2026 20:01:10] "GET /static/dashboard.js HTTP/1.1" 200 0
+[15/Mar/2026 20:01:10] "GET /static/js/bootstrap.bundle.min.js HTTP/1.1" 200 80421
+[15/Mar/2026 20:01:12] "POST / HTTP/1.1" 302 0
+[15/Mar/2026 20:01:12] "GET / HTTP/1.1" 200 11708
+[15/Mar/2026 20:01:12] "POST /logout/ HTTP/1.1" 302 0
+[15/Mar/2026 20:01:12] "GET /login/ HTTP/1.1" 200 2323
+[15/Mar/2026 20:01:13] "POST /login/ HTTP/1.1" 302 0
+[15/Mar/2026 20:01:13] "GET / HTTP/1.1" 200 11708
+[15/Mar/2026 20:01:14] "POST / HTTP/1.1" 302 0
+[15/Mar/2026 20:01:14] "GET / HTTP/1.1" 200 10550
+/app/core/views.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+March 15, 2026 - 20:01:07
+Django version 5.1.4, using settings 'diplom.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+Watching for file changes with StatReloader
+[15/Mar/2026 20:07:49] "GET /login/ HTTP/1.1" 200 2323
+[15/Mar/2026 20:07:49] "GET /static/css/bootstrap.min.css HTTP/1.1" 200 232914
+[15/Mar/2026 20:07:50] "POST /login/ HTTP/1.1" 302 0
+[15/Mar/2026 20:07:50] "GET / HTTP/1.1" 200 10552
+[15/Mar/2026 20:07:51] "GET /static/css/dashboard.css HTTP/1.1" 200 2900
+[15/Mar/2026 20:07:51] "GET /static/css/main.css HTTP/1.1" 200 633
+[15/Mar/2026 20:07:51] "GET /static/dashboard.js HTTP/1.1" 200 0
+[15/Mar/2026 20:07:51] "GET /static/js/bootstrap.bundle.min.js HTTP/1.1" 200 80421
+[15/Mar/2026 20:07:51] "GET /static/js/main.js HTTP/1.1" 200 0
+[15/Mar/2026 20:07:51] "GET /static/js/chart.js HTTP/1.1" 200 0
+[15/Mar/2026 20:07:51] "POST / HTTP/1.1" 302 0
+[15/Mar/2026 20:07:51] "GET / HTTP/1.1" 200 11710
+[15/Mar/2026 20:07:52] "POST /logout/ HTTP/1.1" 302 0
+[15/Mar/2026 20:07:52] "GET /login/ HTTP/1.1" 200 2323
+[15/Mar/2026 20:07:53] "POST /login/ HTTP/1.1" 302 0
+[15/Mar/2026 20:07:53] "GET / HTTP/1.1" 200 11710
+[15/Mar/2026 20:07:54] "POST / HTTP/1.1" 302 0
+[15/Mar/2026 20:07:54] "GET / HTTP/1.1" 200 10552
+/app/core/admin.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+March 15, 2026 - 20:05:06
+Django version 5.1.4, using settings 'diplom.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+Watching for file changes with StatReloader
